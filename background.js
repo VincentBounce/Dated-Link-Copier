@@ -248,14 +248,6 @@ async function buildLine(tab) {
     if (info) return `${formatDate(info.date) || "?"} @${cleanText(info.user)} - ${cleanText(info.name)} ${info.link}`;
   }
 
-  // Dwitter dweets (www.dwitter.net/d/<id>): "@<user> - <author's comment>", like Sketchfab; a dweet has no title, its
-  // author's first comment stands for one (none: "@<user>" alone)
-  const dweet = url.match(/^https:\/\/www\.dwitter\.net\/d\/(\d+)/);
-  if (dweet) {
-    const info = await runInPage(tab, readDweet, "ISOLATED", [dweet[1]]);
-    if (info) return `${formatDate(info.posted) || "?"} @${cleanText(info.user)}${info.comment ? ` - ${cleanText(info.comment)}` : ""} https://www.dwitter.net/d/${dweet[1]}`;
-  }
-
   // 3D Warehouse models (3dwarehouse.sketchup.com/model/<32 hex id>/<name>): upload time, author and title, like Sketchfab
   const warehouse = url.match(/^https:\/\/3dwarehouse\.sketchup\.com\/model\/([0-9a-f]{32})(\/[^/?#]*)?/);
   if (warehouse) {
@@ -508,7 +500,24 @@ async function linkLine(url, tab) {
   if (/^https:\/\/((www|mobile)\.)?(x|twitter)\.com\/[^/?#]+\/status\/\d+/.test(url)) return xPostLine(url);
   if (/^https:\/\/(www\.)?linkedin\.com\//.test(url) && linkedinPostLine(url)) return linkedinPostLine(url);
   return await idPostLine(url, tab) || await forgeLine(url) || await githubAccountLine(url) || await wikipediaLine(url) || await npmLine(url)
-    || await firefoxAddonLine(url) || await arxivLine(url);
+    || await firefoxAddonLine(url) || await arxivLine(url) || await dweetLine(url);
+}
+
+// Dwitter dweets (www.dwitter.net/d/<id>, also DweetView's killedbyapixel.github.io/DweetView/?d=<id>): "@<user> -
+// <author's comment>", like Sketchfab, from the public API (CORS allowed): "posted" (UTC, PT date) and
+// "author.username" of /api/dweets/<id>/, and the author's first comment of /api/comments/?reply_to=<id>, which stands
+// for a title (none, or only a link to a dweet, "d/36745": "@<user>" alone)
+async function dweetLine(url) {
+  const m = url.match(/^https:\/\/(?:www\.dwitter\.net\/d\/|killedbyapixel\.github\.io\/DweetView\/\?(?:[^#]*&)?d=)(\d+)/);
+  if (!m) return null;
+  try {
+    const [dweet, comments] = await Promise.all([`dweets/${m[1]}/`, `comments/?reply_to=${m[1]}`]
+      .map(async path => (await fetch(`https://www.dwitter.net/api/${path}`)).json()));
+    const user = dweet.author.username;
+    const comment = comments.results?.find(c => c.author === user)?.text.trim() || "";
+    const title = comment && !/^(\S*d\/\d+\s*)+$/.test(comment) ? ` - ${cleanText(comment)}` : "";
+    return `${formatDate(dweet.posted) || "?"} @${cleanText(user)}${title} https://www.dwitter.net/d/${m[1]}`;
+  } catch (e) { return null; }
 }
 
 // Runs in the page (must be self-contained)
@@ -1802,17 +1811,6 @@ async function readSketchfabModel(id) {
     const model = await (await fetch(`https://api.sketchfab.com/v3/models/${id}`)).json();
     return { name: model.name, user: model.user.username, link: model.viewerUrl.replace(/\/$/, ""),
       date: model.publishedAt ? `${model.publishedAt}Z` : "" };
-  } catch (e) { return null; }
-}
-
-// Runs in the page (must be self-contained)
-// Dwitter: "posted" (UTC) and "author.username" of the same-site API /api/dweets/<id>/; the author's first comment is
-// the page's ".comment-message.sticky-comment" (only on that dweet's page: in-page navigation is none, the site reloads)
-async function readDweet(id) {
-  try {
-    const dweet = await (await fetch(`/api/dweets/${id}/`)).json();
-    const comment = location.pathname === `/d/${id}` ? document.querySelector(".comment-message.sticky-comment")?.textContent.trim() : "";
-    return { posted: dweet.posted, user: dweet.author.username, comment };
   } catch (e) { return null; }
 }
 
