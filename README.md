@@ -585,6 +585,7 @@ X posts, YouTube videos (start time kept), Google Play apps, Amazon products, Re
 
 | Version | Date | Built with | Changes |
 |---|---|---|---|
+| 2.91.1 | 2026-12-01 | Claude Code (Claude Opus 5.5) | patch.gg game pages (`patch.gg/games/<user>/<project>`) give their project's creation date (`2026-11-14 https://patch.gg/games/blendi/small-magic`; `? https://patch.gg/games/blendi` before) |
 | 2.91.0 | 2026-12-01 | Claude Code (Claude Opus 5.5) | OpenGame games: date, author's handle and name, like Sketchfab (`2026-11-30 @ball-zee - A Journey https://opengame.io/g/5j3ym6meih`) |
 | 2.90.0 | 2026-11-29 | Claude Code (Claude Opus 5.5) | DweetView links give their Dwitter dweet's line (`2026-11-26 @taupelink https://www.dwitter.net/d/36745` for `killedbyapixel.github.io/DweetView/?d=36745`); dweets are read from the API, without page access |
 | 2.89.0 | 2026-11-25 | Claude Code (Claude Opus 5.5) | Dwitter dweets: date, author and the author's comment (`2025-07-24 @KilledByAPixel - When the chips are down. 🃏 https://www.dwitter.net/d/34154`) |

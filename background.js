@@ -416,11 +416,12 @@ async function buildLine(tab) {
     return `${info.first ? pacificDate(info.first * 1000) : "?"} ${titleIfNotInLink(info.subject, link)}${link}`;
   }
 
-  // patch.gg projects (patch.gg/<user>/<project>, with their tabs): creation time of the project's repository
-  const patch = url.match(/^https:\/\/patch\.gg\/([\w.-]+)\/([\w.-]+)/);
-  if (patch && !patch[1].startsWith("@")) {
-    const created = await runInPage(tab, readPatchProjectCreated, "ISOLATED", [patch[1], patch[2]]);
-    const link = `https://patch.gg/${patch[1]}/${patch[2]}`;
+  // patch.gg projects (patch.gg/<user>/<project>, with their tabs, and the game page patch.gg/games/<user>/<project>):
+  // creation time of the project's repository
+  const patch = url.match(/^https:\/\/patch\.gg\/(games\/)?([\w.-]+)\/([\w.-]+)/);
+  if (patch && !patch[2].startsWith("@")) {
+    const created = await runInPage(tab, readPatchProjectCreated, "ISOLATED", [patch[2], patch[3]]);
+    const link = `https://patch.gg/${patch[1] || ""}${patch[2]}/${patch[3]}`;
     return `${formatDate(created) || "?"} ${link}`;
   }
 
