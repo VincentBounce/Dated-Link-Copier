@@ -481,6 +481,13 @@ Source: [3dwarehouse.sketchup.com/model/6f28815071193438faa1eaf488f2666a/Klein-B
 2010-01-31 @Jim H. - Klein Bottle https://3dwarehouse.sketchup.com/model/6f28815071193438faa1eaf488f2666a/Klein-Bottle
 ```
 
+**OpenGame games:** date, author's handle and name, like Sketchfab
+
+Source: [opengame.io/g/5j3ym6meih](https://opengame.io/g/5j3ym6meih)
+```
+2026-11-30 @ball-zee - A Journey https://opengame.io/g/5j3ym6meih
+```
+
 **Dwitter dweets:** date, author and the author's comment, like Sketchfab; DweetView links give the dweet's link
 
 Source: [www.dwitter.net/d/34154](https://www.dwitter.net/d/34154)
@@ -578,6 +585,7 @@ X posts, YouTube videos (start time kept), Google Play apps, Amazon products, Re
 
 | Version | Date | Built with | Changes |
 |---|---|---|---|
+| 2.91.0 | 2026-12-01 | Claude Code (Claude Opus 5.5) | OpenGame games: date, author's handle and name, like Sketchfab (`2026-11-30 @ball-zee - A Journey https://opengame.io/g/5j3ym6meih`) |
 | 2.90.0 | 2026-11-29 | Claude Code (Claude Opus 5.5) | DweetView links give their Dwitter dweet's line (`2026-11-26 @taupelink https://www.dwitter.net/d/36745` for `killedbyapixel.github.io/DweetView/?d=36745`); dweets are read from the API, without page access |
 | 2.89.0 | 2026-11-25 | Claude Code (Claude Opus 5.5) | Dwitter dweets: date, author and the author's comment (`2025-07-24 @KilledByAPixel - When the chips are down. 🃏 https://www.dwitter.net/d/34154`) |
 | 2.88.1 | 2026-11-25 | Claude Code (Claude Opus 5.5) | JSON-LD dates are read from the page's own items, not from the reviews they hold (fisherpaykel.com products gave the newest review's day: now `(2026-11)`, the date read) |

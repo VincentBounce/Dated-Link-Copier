@@ -248,6 +248,15 @@ async function buildLine(tab) {
     if (info) return `${formatDate(info.date) || "?"} @${cleanText(info.user)} - ${cleanText(info.name)} ${info.link}`;
   }
 
+  // OpenGame games (opengame.io/g/<id>): "@<handle> - <name>", like Sketchfab
+  const openGame = url.match(/^https:\/\/opengame\.io\/g\/(\w+)/);
+  if (openGame) {
+    const link = `https://opengame.io/g/${openGame[1]}`;
+    const game = await runInPage(tab, readOpenGame, "ISOLATED", [link]);
+    const handle = game?.author?.url?.match(/\/@([^/?#]+)/)?.[1];
+    if (game) return `${formatDate(game.datePublished) || "?"} ${handle ? `@${cleanText(handle)} - ` : ""}${cleanText(game.name || "")} ${link}`;
+  }
+
   // 3D Warehouse models (3dwarehouse.sketchup.com/model/<32 hex id>/<name>): upload time, author and title, like Sketchfab
   const warehouse = url.match(/^https:\/\/3dwarehouse\.sketchup\.com\/model\/([0-9a-f]{32})(\/[^/?#]*)?/);
   if (warehouse) {
@@ -1811,6 +1820,19 @@ async function readSketchfabModel(id) {
     const model = await (await fetch(`https://api.sketchfab.com/v3/models/${id}`)).json();
     return { name: model.name, user: model.user.username, link: model.viewerUrl.replace(/\/$/, ""),
       date: model.publishedAt ? `${model.publishedAt}Z` : "" };
+  } catch (e) { return null; }
+}
+
+// Runs in the page (must be self-contained)
+// OpenGame: the page's JSON-LD VideoGame ("datePublished" with its offset, "name", "author.url"
+// "https://opengame.io/@ball-zee"), matched on its url, as in-page navigation keeps the first game's; else the game
+// page fetched
+async function readOpenGame(link) {
+  const game = doc => [...doc.querySelectorAll('script[type="application/ld+json"]')].flatMap(s => {
+    try { return [JSON.parse(s.textContent)].flat(); } catch (e) { return []; }
+  }).find(item => item?.url === link);
+  try {
+    return game(document) || game(new DOMParser().parseFromString(await (await fetch(link)).text(), "text/html")) || null;
   } catch (e) { return null; }
 }
 
