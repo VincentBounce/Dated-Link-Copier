@@ -458,10 +458,11 @@ async function buildLine(tab) {
     return `${formatDate(info.date) || "?"} ${cleanText(info.name)} https://base-donnees-publique.medicaments.gouv.fr/medicament/${medicine[1]}/extrait`;
   }
 
-  // Have I Been Pwned breaches: date the breach was added to HIBP ("Added to HIBP: 20 Dec 2020")
+  // Have I Been Pwned breaches: when the breach occurred ("Breach Occurred: November 2026", month only), then the
+  // day it was added to HIBP in parentheses ("Added to HIBP: 2 Dec 2026"), the user's format
   if (/^https:\/\/haveibeenpwned\.com\/Breach\/[^/?#]+/i.test(url)) {
     const info = await runInPage(tab, readHibpBreachInfo);
-    return `${formatDate(info.date) || "?"} ${info.link}`;
+    return `${formatDate(info.occurred) || "?"}${info.added ? ` (${formatDate(info.added)})` : ""} ${info.link}`;
   }
 
   // Crunchbase organizations: founding date, as precise as Crunchbase knows it (day, month or year)
@@ -1947,11 +1948,14 @@ function readMedicineInfo() {
 // Runs in the page (must be self-contained)
 function readHibpBreachInfo() {
   const months = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
-  const m = document.body.innerText.match(/Added to HIBP:\s*(\d{1,2})\s+([A-Za-z]{3})[a-z]*\.?\s+(\d{4})/i);
-  const month = m ? months.indexOf(m[2].toLowerCase()) + 1 : 0;
-  const date = month ? `${m[3]}-${String(month).padStart(2, "0")}-${m[1].padStart(2, "0")}` : "";
+  // "2 Dec 2026" or "November 2026" after its label; no day: "2026-11-xx"
+  const dateAfter = label => {
+    const m = document.body.innerText.match(new RegExp(`${label}:\\s*(?:(\\d{1,2})\\s+)?([A-Za-z]{3})[a-z]*\\.?\\s+(\\d{4})`, "i"));
+    const month = m ? months.indexOf(m[2].toLowerCase()) + 1 : 0;
+    return month ? `${m[3]}-${String(month).padStart(2, "0")}-${m[1] ? m[1].padStart(2, "0") : "xx"}` : "";
+  };
   const name = location.pathname.match(/^\/Breach\/([^/]+)/i)[1];
-  return { date, link: `https://haveibeenpwned.com/Breach/${name}` };
+  return { occurred: dateAfter("Breach Occurred"), added: dateAfter("Added to HIBP"), link: `https://haveibeenpwned.com/Breach/${name}` };
 }
 
 // Runs in the page (must be self-contained)

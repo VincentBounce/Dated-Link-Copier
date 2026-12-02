@@ -530,11 +530,11 @@ Source: [www.icloud.com/shortcuts/ab1ded25b53442968da40a1dd677b2a1](https://www.
 2025-12-15 Remove Tracking From URL https://www.icloud.com/shortcuts/ab1ded25b53442968da40a1dd677b2a1
 ```
 
-**Have I Been Pwned breaches:** date the breach was added to HIBP and link
+**Have I Been Pwned breaches:** month the breach occurred, then the day it was added to HIBP in parentheses
 
-Source: [haveibeenpwned.com/Breach/Ledger](https://haveibeenpwned.com/Breach/Ledger)
+Source: [haveibeenpwned.com/Breach/ARTE](https://haveibeenpwned.com/Breach/ARTE)
 ```
-2020-12-20 https://haveibeenpwned.com/Breach/Ledger
+2026-11-xx (2026-12-02) https://haveibeenpwned.com/Breach/ARTE
 ```
 
 **Apple user guides:** no date on the page, so the month they were read, in parentheses (the format of every date read), and the link without the locale
@@ -585,6 +585,7 @@ X posts, YouTube videos (start time kept), Google Play apps, Amazon products, Re
 
 | Version | Date | Built with | Changes |
 |---|---|---|---|
+| 2.92.0 | 2026-12-02 | Claude Code (Claude Opus 5.5) | Have I Been Pwned breaches: month the breach occurred, then the day added to HIBP in parentheses (`2026-11-xx (2026-12-02) https://haveibeenpwned.com/Breach/ARTE`) |
 | 2.91.1 | 2026-12-01 | Claude Code (Claude Opus 5.5) | patch.gg game pages (`patch.gg/games/<user>/<project>`) give their project's creation date (`2026-11-14 https://patch.gg/games/blendi/small-magic`; `? https://patch.gg/games/blendi` before) |
 | 2.91.0 | 2026-12-01 | Claude Code (Claude Opus 5.5) | OpenGame games: date, author's handle and name, like Sketchfab (`2026-11-30 @ball-zee - A Journey https://opengame.io/g/5j3ym6meih`) |
 | 2.90.0 | 2026-11-29 | Claude Code (Claude Opus 5.5) | DweetView links give their Dwitter dweet's line (`2026-11-26 @taupelink https://www.dwitter.net/d/36745` for `killedbyapixel.github.io/DweetView/?d=36745`); dweets are read from the API, without page access |
