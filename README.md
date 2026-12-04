@@ -481,6 +481,13 @@ Source: [3dwarehouse.sketchup.com/model/6f28815071193438faa1eaf488f2666a/Klein-B
 2010-01-31 @Jim H. - Klein Bottle https://3dwarehouse.sketchup.com/model/6f28815071193438faa1eaf488f2666a/Klein-Bottle
 ```
 
+**p5.js Editor sketches:** creation date, author and name, like Sketchfab
+
+Source: [editor.p5js.org/KMoerman/sketches/pQRr_U8MJ](https://editor.p5js.org/KMoerman/sketches/pQRr_U8MJ)
+```
+2026-12-04 @KMoerman - Rotating Torus https://editor.p5js.org/KMoerman/sketches/pQRr_U8MJ
+```
+
 **OpenGame games:** date, author's handle and name, like Sketchfab
 
 Source: [opengame.io/g/5j3ym6meih](https://opengame.io/g/5j3ym6meih)
@@ -585,6 +592,7 @@ X posts, YouTube videos (start time kept), Google Play apps, Amazon products, Re
 
 | Version | Date | Built with | Changes |
 |---|---|---|---|
+| 2.93.0 | 2026-12-04 | Claude Code (Claude Opus 5.5) | p5.js Editor sketches: creation date, author and name, like Sketchfab (`2026-12-04 @KMoerman - Rotating Torus https://editor.p5js.org/KMoerman/sketches/pQRr_U8MJ`) |
 | 2.92.0 | 2026-12-02 | Claude Code (Claude Opus 5.5) | Have I Been Pwned breaches: month the breach occurred, then the day added to HIBP in parentheses (`2026-11-xx (2026-12-02) https://haveibeenpwned.com/Breach/ARTE`) |
 | 2.91.1 | 2026-12-01 | Claude Code (Claude Opus 5.5) | patch.gg game pages (`patch.gg/games/<user>/<project>`) give their project's creation date (`2026-11-14 https://patch.gg/games/blendi/small-magic`; `? https://patch.gg/games/blendi` before) |
 | 2.91.0 | 2026-12-01 | Claude Code (Claude Opus 5.5) | OpenGame games: date, author's handle and name, like Sketchfab (`2026-11-30 @ball-zee - A Journey https://opengame.io/g/5j3ym6meih`) |

@@ -257,6 +257,15 @@ async function buildLine(tab) {
     if (game) return `${formatDate(game.datePublished) || "?"} ${handle ? `@${cleanText(handle)} - ` : ""}${cleanText(game.name || "")} ${link}`;
   }
 
+  // p5.js Editor sketches (editor.p5js.org/<user>/sketches/<id>, also /full/ and /present/): "@<user> - <name>",
+  // like Sketchfab
+  const p5 = url.match(/^https:\/\/editor\.p5js\.org\/([\w.-]+)\/(?:sketches|full|present)\/([\w-]+)/);
+  if (p5) {
+    const sketch = await runInPage(tab, readP5Sketch, "ISOLATED", [p5[1], p5[2]]);
+    const user = sketch?.user?.username || p5[1];
+    if (sketch) return `${formatDate(sketch.createdAt) || "?"} @${cleanText(user)} - ${cleanText(sketch.name || "")} https://editor.p5js.org/${user}/sketches/${p5[2]}`;
+  }
+
   // 3D Warehouse models (3dwarehouse.sketchup.com/model/<32 hex id>/<name>): upload time, author and title, like Sketchfab
   const warehouse = url.match(/^https:\/\/3dwarehouse\.sketchup\.com\/model\/([0-9a-f]{32})(\/[^/?#]*)?/);
   if (warehouse) {
@@ -1836,6 +1845,13 @@ async function readOpenGame(link) {
   try {
     return game(document) || game(new DOMParser().parseFromString(await (await fetch(link)).text(), "text/html")) || null;
   } catch (e) { return null; }
+}
+
+// Runs in the page (must be self-contained)
+// p5.js Editor: the same-site API /editor/<user>/projects/<id> (CORS allows only editor.p5js.org): "createdAt" (ISO,
+// UTC), "name", "user.username"; the page shows no date
+async function readP5Sketch(user, id) {
+  try { return await (await fetch(`/editor/${user}/projects/${id}`)).json(); } catch (e) { return null; }
 }
 
 // Runs in the page (must be self-contained)
