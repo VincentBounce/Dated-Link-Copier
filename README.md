@@ -293,11 +293,11 @@ Source: [news.ycombinator.com/item?id=50028275](https://news.ycombinator.com/ite
 
 ### Code and packages
 
-**GitHub and GitLab repositories, issues, pull or merge requests, commits:** creation date (a GitHub repository: its first commit when older, as for git/git, created on GitHub in 2008; with the title when the link lacks it) and link
+**GitHub and GitLab repositories, issues, pull or merge requests, commits:** creation date (a GitHub repository: its first commit when older, as for git/git, created on GitHub in 2008; with the title when the link lacks it) and link; a GitHub repository then gets its `GitHub[owner／repo]` tag, like YouTube's `YT[ID]`
 
 Sources: [github.com/git/git](https://github.com/git/git) · [github.com/microsoft/vscode/issues/100](https://github.com/microsoft/vscode/issues/100) · [github.com/git/git/commit/e83c5163316f89bfbde7d9ab23ca2e25604af290](https://github.com/git/git/commit/e83c5163316f89bfbde7d9ab23ca2e25604af290)
 ```
-2005-04-07 https://github.com/git/git
+2005-04-07 https://github.com/git/git GitHub[git／git]
 2015-11-18 GitHub link on page is broken https://github.com/microsoft/vscode/issues/100
 2005-04-07 Initial revision of ＂git＂, the information manager from hell https://github.com/git/git/commit/e83c5163316f89bfbde7d9ab23ca2e25604af290
 ```
@@ -592,6 +592,7 @@ X posts, YouTube videos (start time kept), Google Play apps, Amazon products, Re
 
 | Version | Date | Built with | Changes |
 |---|---|---|---|
+| 2.94.0 | 2026-12-07 | Claude Code (Claude Opus 5.5) | GitHub repositories: `GitHub[owner／repo]` tag after the link, like YouTube's `YT[ID]` (`2026-09-10 https://github.com/KilledByAPixel/SP13KTRA GitHub[KilledByAPixel／SP13KTRA]`) |
 | 2.93.0 | 2026-12-04 | Claude Code (Claude Opus 5.5) | p5.js Editor sketches: creation date, author and name, like Sketchfab (`2026-12-04 @KMoerman - Rotating Torus https://editor.p5js.org/KMoerman/sketches/pQRr_U8MJ`) |
 | 2.92.0 | 2026-12-02 | Claude Code (Claude Opus 5.5) | Have I Been Pwned breaches: month the breach occurred, then the day added to HIBP in parentheses (`2026-11-xx (2026-12-02) https://haveibeenpwned.com/Breach/ARTE`) |
 | 2.91.1 | 2026-12-01 | Claude Code (Claude Opus 5.5) | patch.gg game pages (`patch.gg/games/<user>/<project>`) give their project's creation date (`2026-11-14 https://patch.gg/games/blendi/small-magic`; `? https://patch.gg/games/blendi` before) |

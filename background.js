@@ -1142,6 +1142,7 @@ const FORGES = [
     root: /^https:\/\/github\.com\/[^/]+\/[^/?#]+\/?([?#]|$)/,
     api: (path, kind, ref) => `https://api.github.com/repos/${path}${kind ? `/${{ issues: "issues", pull: "pulls", commit: "commits" }[kind]}/${ref}` : ""}`,
     link: (path, kind, ref) => `https://github.com/${path}${kind ? `/${kind}/${ref}` : ""}`,
+    tag: path => ` GitHub[${cleanText(path)}]`, // (repositories: the user's tag, like YouTube's YT[id])
     commit: data => ({ sha: data.sha, date: data.commit.committer.date, title: data.commit.message.split("\n")[0] }),
     // Date of the oldest commit: the last page of the history listed one commit per page (Link header)
     firstCommit: async path => {
@@ -1176,7 +1177,7 @@ async function forgeLine(url) {
       // are written by their author, so only an older one is taken, the user's choice)
       if (!kind) {
         const first = Date.parse(await forge.firstCommit?.(path).catch(() => undefined));
-        return `${pacificDate(Math.min(Date.parse(data.created_at), first || Infinity))} ${forge.link(path)}`;
+        return `${pacificDate(Math.min(Date.parse(data.created_at), first || Infinity))} ${forge.link(path)}${forge.tag?.(path) || ""}`;
       }
       if (kind === "commit") {
         const commit = forge.commit(data);
