@@ -520,7 +520,7 @@ async function linkLine(url, tab) {
   if (/^https:\/\/((www|mobile)\.)?(x|twitter)\.com\/[^/?#]+\/status\/\d+/.test(url)) return xPostLine(url);
   if (/^https:\/\/(www\.)?linkedin\.com\//.test(url) && linkedinPostLine(url)) return linkedinPostLine(url);
   return await idPostLine(url, tab) || await forgeLine(url) || await githubAccountLine(url) || await wikipediaLine(url) || await npmLine(url)
-    || await firefoxAddonLine(url) || await arxivLine(url) || await dweetLine(url);
+    || await firefoxAddonLine(url) || await arxivLine(url) || await dweetLine(url) || await oeisLine(url);
 }
 
 // Dwitter dweets (www.dwitter.net/d/<id>, also DweetView's killedbyapixel.github.io/DweetView/?d=<id>): "@<user> -
@@ -537,6 +537,21 @@ async function dweetLine(url) {
     const comment = comments.results?.find(c => c.author === user)?.text.trim() || "";
     const title = comment && !/^(\S*d\/\d+\s*)+$/.test(comment) ? ` - ${cleanText(comment)}` : "";
     return `${formatDate(dweet.posted) || "?"} @${cleanText(user)}${title} https://www.dwitter.net/d/${m[1]}`;
+  } catch (e) { return null; }
+}
+
+// OEIS sequences (oeis.org/A032799): the date its author wrote ("_Patrick De Geest_, May 15 1998", or a year alone:
+// "_N. J. A. Sloane_, 1964"), else `created` (1991-04-30 or 1999-12-11 for the sequences of the first databases), and
+// the name, from the public JSON search (CORS allowed)
+async function oeisLine(url) {
+  const m = url.match(/^https:\/\/oeis\.org\/(A\d{6})/);
+  if (!m) return null;
+  try {
+    const [seq] = await (await fetch(`https://oeis.org/search?q=id:${m[1]}&fmt=json`)).json();
+    const link = `https://oeis.org/${m[1]}`;
+    const written = seq.author?.match(/, (?:(\w{3}) (\d{1,2}) )?(\d{4})\s*$/);
+    const date = written ? localizedDate(written[0].slice(2), "en") || `${written[3]}-xx-xx` : formatDate(seq.created);
+    return `${date || "?"} ${titleIfNotInLink(seq.name.replace(/\.$/, ""), link)}${link}`;
   } catch (e) { return null; }
 }
 

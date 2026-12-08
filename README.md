@@ -347,6 +347,14 @@ Sources: [arxiv.org/pdf/2101.10743](https://arxiv.org/pdf/2101.10743) · [arxiv.
 2019-03-06 Tilings of the Sphere by Congruent Pentagons II： Edge Combination a³b² https://arxiv.org/pdf/1903.02712
 ```
 
+**OEIS sequences:** the date its author wrote (`1964-xx-xx` for a year alone), else the date it entered the database, with the name
+
+Sources: [oeis.org/A032799](https://oeis.org/A032799) · [oeis.org/A000045](https://oeis.org/A000045)
+```
+1998-05-15 Numbers k such that k equals the sum of its digits raised to the consecutive powers (1,2,3,...) https://oeis.org/A032799
+1964-xx-xx Fibonacci numbers： F(n) = F(n-1) + F(n-2) with F(0) = 0 and F(1) = 1 https://oeis.org/A000045
+```
+
 **PubMed:** online (Epub) date, else the issue date (`2026-01-xx` when the day or month is missing), with the title
 
 Source: [pubmed.ncbi.nlm.nih.gov/41648159/](https://pubmed.ncbi.nlm.nih.gov/41648159/)
@@ -592,6 +600,7 @@ X posts, YouTube videos (start time kept), Google Play apps, Amazon products, Re
 
 | Version | Date | Built with | Changes |
 |---|---|---|---|
+| 2.95.0 | 2026-12-08 | Claude Code (Claude Opus 5.5) | OEIS sequences: the author's date and the name (`1998-05-15 Numbers k such that … https://oeis.org/A032799`) |
 | 2.94.0 | 2026-12-07 | Claude Code (Claude Opus 5.5) | GitHub repositories: `GitHub[owner／repo]` tag after the link, like YouTube's `YT[ID]` (`2026-09-10 https://github.com/KilledByAPixel/SP13KTRA GitHub[KilledByAPixel／SP13KTRA]`) |
 | 2.93.0 | 2026-12-04 | Claude Code (Claude Opus 5.5) | p5.js Editor sketches: creation date, author and name, like Sketchfab (`2026-12-04 @KMoerman - Rotating Torus https://editor.p5js.org/KMoerman/sketches/pQRr_U8MJ`) |
 | 2.92.0 | 2026-12-02 | Claude Code (Claude Opus 5.5) | Have I Been Pwned breaches: month the breach occurred, then the day added to HIBP in parentheses (`2026-11-xx (2026-12-02) https://haveibeenpwned.com/Breach/ARTE`) |
