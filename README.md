@@ -354,6 +354,12 @@ Sources: [arxiv.org/pdf/2101.10743](https://arxiv.org/pdf/2101.10743) · [arxiv.
 2019-03-06 Tilings of the Sphere by Congruent Pentagons II： Edge Combination a³b² https://arxiv.org/pdf/1903.02712
 ```
 
+**twigl shaders** (shared links `?ss=`): date the link was made, read from its key (a Firebase ID that holds its creation time)
+
+```
+2023-03-04 https://twigl.app/?ss=-NPivuXkgj-je0DIXAPx
+```
+
 **OEIS sequences:** the date its author wrote (`1964-xx-xx` for a year alone), else the date it entered the database, with the name
 
 Sources: [oeis.org/A032799](https://oeis.org/A032799) · [oeis.org/A000045](https://oeis.org/A000045)
@@ -607,6 +613,7 @@ X posts, YouTube videos (start time kept), Google Play apps, Amazon products, Re
 
 | Version | Date | Built with | Changes |
 |---|---|---|---|
+| 2.98.0 | 2026-12-09 | Claude Code (Claude Opus 5.5) | twigl shaders: the date read from the shared link's key (`2023-03-04 https://twigl.app/?ss=-NPivuXkgj-je0DIXAPx`) |
 | 2.97.0 | 2026-12-09 | Claude Code (Claude Opus 5.5) | Facebook group comments: the comment's date and author, link with its `comment_id` (`2026-12-09 @Noel Cdz https://www.facebook.com/groups/NouvellesMachoires/posts/2433447673856915/?comment_id=2433559863845696`) |
 | 2.96.0 | 2026-12-09 | Claude Code (Claude Opus 5.5) | Facebook group posts: date and author (`2026-12-09 @Vincent Bounce https://www.facebook.com/groups/NouvellesMachoires/posts/2433447673856915/`) |
 | 2.95.0 | 2026-12-08 | Claude Code (Claude Opus 5.5) | OEIS sequences: the author's date and the name (`1998-05-15 Numbers k such that … https://oeis.org/A032799`) |

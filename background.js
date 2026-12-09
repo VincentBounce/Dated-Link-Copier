@@ -529,7 +529,8 @@ async function linkLine(url, tab) {
   if (/^https:\/\/((www|mobile)\.)?(x|twitter)\.com\/[^/?#]+\/status\/\d+/.test(url)) return xPostLine(url);
   if (/^https:\/\/(www\.)?linkedin\.com\//.test(url) && linkedinPostLine(url)) return linkedinPostLine(url);
   return await idPostLine(url, tab) || await forgeLine(url) || await githubAccountLine(url) || await wikipediaLine(url) || await npmLine(url)
-    || await firefoxAddonLine(url) || await arxivLine(url) || await dweetLine(url) || await oeisLine(url);
+    || await firefoxAddonLine(url) || await arxivLine(url) || await dweetLine(url) || await oeisLine(url)
+    || twiglLine(url);
 }
 
 // Dwitter dweets (www.dwitter.net/d/<id>, also DweetView's killedbyapixel.github.io/DweetView/?d=<id>): "@<user> -
@@ -547,6 +548,16 @@ async function dweetLine(url) {
     const title = comment && !/^(\S*d\/\d+\s*)+$/.test(comment) ? ` - ${cleanText(comment)}` : "";
     return `${formatDate(dweet.posted) || "?"} @${cleanText(user)}${title} https://www.dwitter.net/d/${m[1]}`;
   } catch (e) { return null; }
+}
+
+// twigl shaders shared by link (twigl.app/?ss=<key>): the key is a Firebase push ID, whose first 8 characters are its
+// creation time in ms, in base 64 ("-0-9A-Z_a-z", in that order); the page shows that time ("3/5/2023, 12:23:07 AM")
+function twiglLine(url) {
+  const m = url.match(/^https:\/\/twigl\.app\/?\?(?:[^#]*&)?ss=([-\w]{20})/);
+  if (!m) return null;
+  const digits = "-0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz";
+  const ms = [...m[1].slice(0, 8)].reduce((time, c) => time * 64 + digits.indexOf(c), 0);
+  return `${pacificDate(ms)} https://twigl.app/?ss=${m[1]}`;
 }
 
 // OEIS sequences (oeis.org/A032799): the date its author wrote ("_Patrick De Geest_, May 15 1998", or a year alone:
