@@ -268,6 +268,13 @@ async function buildLine(tab) {
 
   // p5.js Editor sketches (editor.p5js.org/<user>/sketches/<id>, also /full/ and /present/): "@<user> - <name>",
   // like Sketchfab
+  // PromptBase prompts: "@<seller> - <title>", like Sketchfab, from the page's Angular state
+  const prompt = url.match(/^https:\/\/promptbase\.com\/prompt\/([\w-]+)/);
+  if (prompt) {
+    const item = await runInPage(tab, readPromptBaseItem, "ISOLATED", [prompt[1]]);
+    if (item) return `${pacificDate(item.created) || "?"} @${cleanText(item.username || "")} - ${cleanText(item.title || "")} https://promptbase.com/prompt/${prompt[1]}`;
+  }
+
   const p5 = url.match(/^https:\/\/editor\.p5js\.org\/([\w.-]+)\/(?:sketches|full|present)\/([\w-]+)/);
   if (p5) {
     const sketch = await runInPage(tab, readP5Sketch, "ISOLATED", [p5[1], p5[2]]);
@@ -1717,6 +1724,23 @@ async function readICloudShortcutInfo() {
   let record = {};
   try { record = await (await fetch(`/shortcuts/api/records/${id}`)).json(); } catch (e) {}
   return { created: record.created?.timestamp, name: record.fields?.name?.value || "", link: `https://www.icloud.com/shortcuts/${id}` };
+}
+
+// Runs in the page (must be self-contained)
+// PromptBase keeps the prompt in its Angular state (script#ng-state): Item.created, in ms, is when it was added to the
+// store, the page's "Added 3 hours ago" (ItemDetails.created is its submission, weeks before: 2026-11-17 for
+// 25d-cute-bomberman-game-builder, added 2026-12-09); the page is fetched when the state holds another prompt
+// (in-page navigation)
+async function readPromptBaseItem(slug) {
+  const item = doc => {
+    try { return JSON.parse(doc.getElementById("ng-state").textContent).Item; } catch (e) { return null; }
+  };
+  const here = item(document);
+  if (here?.slug === slug) return here;
+  try {
+    const fetched = item(new DOMParser().parseFromString(await (await fetch(`/prompt/${slug}`)).text(), "text/html"));
+    return fetched?.slug === slug ? fetched : null;
+  } catch (e) { return null; }
 }
 
 // Runs in the page (must be self-contained)

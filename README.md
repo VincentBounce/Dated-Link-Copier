@@ -508,6 +508,12 @@ Source: [3dwarehouse.sketchup.com/model/6f28815071193438faa1eaf488f2666a/Klein-B
 2010-01-31 @Jim H. - Klein Bottle https://3dwarehouse.sketchup.com/model/6f28815071193438faa1eaf488f2666a/Klein-Bottle
 ```
 
+**PromptBase prompts:** the day it was added to the store, seller and title, like Sketchfab
+
+```
+2026-12-09 @victorkhouri - 25d Cute Bomberman Game Builder https://promptbase.com/prompt/25d-cute-bomberman-game-builder
+```
+
 **p5.js Editor sketches:** creation date, author and name, like Sketchfab
 
 Source: [editor.p5js.org/KMoerman/sketches/pQRr_U8MJ](https://editor.p5js.org/KMoerman/sketches/pQRr_U8MJ)
@@ -619,6 +625,7 @@ X posts, YouTube videos (start time kept), Google Play apps, Amazon products, Re
 
 | Version | Date | Built with | Changes |
 |---|---|---|---|
+| 2.100.0 | 2026-12-09 | Claude Code (Claude Opus 5.5) | PromptBase prompts: date added, seller and title (`2026-12-09 @victorkhouri - 25d Cute Bomberman Game Builder https://promptbase.com/prompt/25d-cute-bomberman-game-builder`) |
 | 2.99.0 | 2026-12-09 | Claude Code (Claude Opus 5.5) | three.js examples: the first commit of the example's file (`2022-09-23 https://threejs.org/examples/#webgl_animation_skinning_ik`) |
 | 2.98.0 | 2026-12-09 | Claude Code (Claude Opus 5.5) | twigl shaders: the date read from the shared link's key (`2023-03-04 https://twigl.app/?ss=-NPivuXkgj-je0DIXAPx`) |
 | 2.97.0 | 2026-12-09 | Claude Code (Claude Opus 5.5) | Facebook group comments: the comment's date and author, link with its `comment_id` (`2026-12-09 @Noel Cdz https://www.facebook.com/groups/NouvellesMachoires/posts/2433447673856915/?comment_id=2433559863845696`) |
