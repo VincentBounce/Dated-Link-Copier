@@ -354,6 +354,12 @@ Sources: [arxiv.org/pdf/2101.10743](https://arxiv.org/pdf/2101.10743) · [arxiv.
 2019-03-06 Tilings of the Sphere by Congruent Pentagons II： Edge Combination a³b² https://arxiv.org/pdf/1903.02712
 ```
 
+**three.js examples:** the day the example was added (its file's first commit on GitHub)
+
+```
+2022-09-23 https://threejs.org/examples/#webgl_animation_skinning_ik
+```
+
 **twigl shaders** (shared links `?ss=`): date the link was made, read from its key (a Firebase ID that holds its creation time)
 
 ```
@@ -613,6 +619,7 @@ X posts, YouTube videos (start time kept), Google Play apps, Amazon products, Re
 
 | Version | Date | Built with | Changes |
 |---|---|---|---|
+| 2.99.0 | 2026-12-09 | Claude Code (Claude Opus 5.5) | three.js examples: the first commit of the example's file (`2022-09-23 https://threejs.org/examples/#webgl_animation_skinning_ik`) |
 | 2.98.0 | 2026-12-09 | Claude Code (Claude Opus 5.5) | twigl shaders: the date read from the shared link's key (`2023-03-04 https://twigl.app/?ss=-NPivuXkgj-je0DIXAPx`) |
 | 2.97.0 | 2026-12-09 | Claude Code (Claude Opus 5.5) | Facebook group comments: the comment's date and author, link with its `comment_id` (`2026-12-09 @Noel Cdz https://www.facebook.com/groups/NouvellesMachoires/posts/2433447673856915/?comment_id=2433559863845696`) |
 | 2.96.0 | 2026-12-09 | Claude Code (Claude Opus 5.5) | Facebook group posts: date and author (`2026-12-09 @Vincent Bounce https://www.facebook.com/groups/NouvellesMachoires/posts/2433447673856915/`) |

@@ -530,7 +530,7 @@ async function linkLine(url, tab) {
   if (/^https:\/\/(www\.)?linkedin\.com\//.test(url) && linkedinPostLine(url)) return linkedinPostLine(url);
   return await idPostLine(url, tab) || await forgeLine(url) || await githubAccountLine(url) || await wikipediaLine(url) || await npmLine(url)
     || await firefoxAddonLine(url) || await arxivLine(url) || await dweetLine(url) || await oeisLine(url)
-    || twiglLine(url);
+    || twiglLine(url) || await threejsExampleLine(url);
 }
 
 // Dwitter dweets (www.dwitter.net/d/<id>, also DweetView's killedbyapixel.github.io/DweetView/?d=<id>): "@<user> -
@@ -558,6 +558,15 @@ function twiglLine(url) {
   const digits = "-0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz";
   const ms = [...m[1].slice(0, 8)].reduce((time, c) => time * 64 + digits.indexOf(c), 0);
   return `${pacificDate(ms)} https://twigl.app/?ss=${m[1]}`;
+}
+
+// three.js examples (threejs.org/examples/#<name>, or its page /examples/<name>.html): the pages have no date, so the
+// first commit of examples/<name>.html in mrdoob/three.js on GitHub, the day the example was added
+async function threejsExampleLine(url) {
+  const m = url.match(/^https:\/\/threejs\.org\/examples\/(?:#|(?=\w+\.html))(\w+)/);
+  if (!m) return null;
+  const first = await FORGES[0].firstCommit("mrdoob/three.js", `examples/${m[1]}.html`).catch(() => undefined);
+  return `${pacificDate(Date.parse(first)) || "?"} https://threejs.org/examples/#${m[1]}`;
 }
 
 // OEIS sequences (oeis.org/A032799): the date its author wrote ("_Patrick De Geest_, May 15 1998", or a year alone:
@@ -1179,9 +1188,10 @@ const FORGES = [
     link: (path, kind, ref) => `https://github.com/${path}${kind ? `/${kind}/${ref}` : ""}`,
     tag: path => ` GitHub[${cleanText(path)}]`, // (repositories: the user's tag, like YouTube's YT[id])
     commit: data => ({ sha: data.sha, date: data.commit.committer.date, title: data.commit.message.split("\n")[0] }),
-    // Date of the oldest commit: the last page of the history listed one commit per page (Link header)
-    firstCommit: async path => {
-      const api = `https://api.github.com/repos/${path}/commits?per_page=1`;
+    // Date of the oldest commit (of a file when given): the last page of the history listed one commit per page (Link
+    // header)
+    firstCommit: async (path, file) => {
+      const api = `https://api.github.com/repos/${path}/commits?per_page=1${file ? `&path=${file}` : ""}`;
       let res = await fetch(api);
       const last = res.headers.get("Link")?.match(/[?&]page=(\d+)>; rel="last"/)?.[1];
       if (last) res = await fetch(`${api}&page=${last}`);
