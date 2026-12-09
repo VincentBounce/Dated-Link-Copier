@@ -163,12 +163,13 @@ async function buildLine(tab) {
     return `${joined || consultedDate()} https://instagr.am/${instagramProfile}`;
   }
 
-  // Facebook group posts (/groups/<group>/posts/<id>/, a comment's link too): the post's creation time and author
+  // Facebook group posts (/groups/<group>/posts/<id>/) and their comments (?comment_id=): creation time and author
   const groupPost = url.match(/^https:\/\/(?:www|m|web)\.facebook\.com\/groups\/([\w.-]+)\/posts\/(\d+)/);
   if (groupPost) {
-    const post = await runInPage(tab, readFacebookGroupPost, "ISOLATED", [groupPost[2]]);
+    const comment = url.match(/[?&]comment_id=(\d+)/)?.[1]; // (a comment's link: the comment's date and author)
+    const post = await runInPage(tab, readFacebookGroupPost, "ISOLATED", [groupPost[2], comment]);
     const author = post?.author ? `@${cleanText(post.author)} ` : "";
-    return `${pacificDate(post?.time * 1000) || "?"} ${author}https://www.facebook.com/groups/${groupPost[1]}/posts/${groupPost[2]}/`;
+    return `${pacificDate(post?.time * 1000) || "?"} ${author}https://www.facebook.com/groups/${groupPost[1]}/posts/${groupPost[2]}/${comment ? `?comment_id=${comment}` : ""}`;
   }
 
   // Facebook pages and profiles (any tab but single posts, photos, videos): creation date shown in Page transparency,
@@ -1699,18 +1700,28 @@ async function readICloudShortcutInfo() {
 
 // Runs in the page (must be self-contained)
 // A group post's data in the page scripts: "post_id":"<id>","creation_time":<Unix seconds>, after its
-// "owning_profile":{"__typename":"User","name":"Vincent Bounce"…}; the post page is fetched when the loaded page
-// doesn't hold it (in-page navigation)
-async function readFacebookGroupPost(id) {
+// "owning_profile":{"__typename":"User","name":"Vincent Bounce"…}; a comment's: "legacy_fbid":"<comment>",
+// "body":{…},"created_time":<Unix seconds>,"author":{"__typename":"User","name":"Noel Cdz"…}, before the next comment.
+// The page is fetched when the loaded one doesn't hold it (in-page navigation)
+async function readFacebookGroupPost(id, comment) {
+  const name = /"__typename":"\w+","name":("(?:[^"\\]|\\.)*")/.source;
   const read = html => {
+    if (comment) {
+      for (const m of html.matchAll(new RegExp(`"legacy_fbid":"${comment}"`, "g"))) {
+        const data = html.slice(m.index, m.index + 20000).split('"legacy_fbid"')[1]
+          .match(new RegExp(`"created_time":(\\d+),"author":\\{${name}`));
+        if (data) return { time: +data[1], author: JSON.parse(data[2]) };
+      }
+      return null;
+    }
     const at = html.search(new RegExp(`"post_id":"${id}","creation_time":\\d+`));
     if (at < 0) return null;
-    const names = [...html.slice(Math.max(0, at - 3000), at).matchAll(/"owning_profile":\{"__typename":"\w+","name":("(?:[^"\\]|\\.)*")/g)];
+    const names = [...html.slice(Math.max(0, at - 3000), at).matchAll(new RegExp(`"owning_profile":\\{${name}`, "g"))];
     return { time: +html.slice(at).match(/"creation_time":(\d+)/)[1], author: names.length ? JSON.parse(names.at(-1)[1]) : "" };
   };
   try {
     return read([...document.scripts].map(s => s.textContent).join("\n"))
-      || read(await (await fetch(location.href.split(/[?#]/)[0], { headers: { Accept: "text/html" } })).text());
+      || read(await (await fetch(location.href.split("#")[0], { headers: { Accept: "text/html" } })).text());
   } catch (e) { return null; }
 }
 

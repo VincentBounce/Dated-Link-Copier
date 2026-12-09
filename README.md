@@ -164,10 +164,11 @@ Source: [www.facebook.com/relayfinancial](https://www.facebook.com/relayfinancia
 2020-03-10 https://fb.com/relayfinancial
 ```
 
-**Facebook group posts:** post date, author and link (also from a comment's link)
+**Facebook group posts and comments:** date, author and link (a comment's link gives the comment's)
 
 ```
 2026-12-09 @Vincent Bounce https://www.facebook.com/groups/NouvellesMachoires/posts/2433447673856915/
+2026-12-09 @Noel Cdz https://www.facebook.com/groups/NouvellesMachoires/posts/2433447673856915/?comment_id=2433559863845696
 ```
 
 **LinkedIn posts:** post date and link, read from the post ID like on X (works signed in or out)
@@ -606,6 +607,7 @@ X posts, YouTube videos (start time kept), Google Play apps, Amazon products, Re
 
 | Version | Date | Built with | Changes |
 |---|---|---|---|
+| 2.97.0 | 2026-12-09 | Claude Code (Claude Opus 5.5) | Facebook group comments: the comment's date and author, link with its `comment_id` (`2026-12-09 @Noel Cdz https://www.facebook.com/groups/NouvellesMachoires/posts/2433447673856915/?comment_id=2433559863845696`) |
 | 2.96.0 | 2026-12-09 | Claude Code (Claude Opus 5.5) | Facebook group posts: date and author (`2026-12-09 @Vincent Bounce https://www.facebook.com/groups/NouvellesMachoires/posts/2433447673856915/`) |
 | 2.95.0 | 2026-12-08 | Claude Code (Claude Opus 5.5) | OEIS sequences: the author's date and the name (`1998-05-15 Numbers k such that … https://oeis.org/A032799`) |
 | 2.94.0 | 2026-12-07 | Claude Code (Claude Opus 5.5) | GitHub repositories: `GitHub[owner／repo]` tag after the link, like YouTube's `YT[ID]` (`2026-09-10 https://github.com/KilledByAPixel/SP13KTRA GitHub[KilledByAPixel／SP13KTRA]`) |
