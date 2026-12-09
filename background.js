@@ -163,6 +163,14 @@ async function buildLine(tab) {
     return `${joined || consultedDate()} https://instagr.am/${instagramProfile}`;
   }
 
+  // Facebook group posts (/groups/<group>/posts/<id>/, a comment's link too): the post's creation time and author
+  const groupPost = url.match(/^https:\/\/(?:www|m|web)\.facebook\.com\/groups\/([\w.-]+)\/posts\/(\d+)/);
+  if (groupPost) {
+    const post = await runInPage(tab, readFacebookGroupPost, "ISOLATED", [groupPost[2]]);
+    const author = post?.author ? `@${cleanText(post.author)} ` : "";
+    return `${pacificDate(post?.time * 1000) || "?"} ${author}https://www.facebook.com/groups/${groupPost[1]}/posts/${groupPost[2]}/`;
+  }
+
   // Facebook pages and profiles (any tab but single posts, photos, videos): creation date shown in Page transparency,
   // in the page's language, without the page title ("(6) Facebook" signed in)
   const facebook = url.match(/^https:\/\/(?:www|m|web)\.facebook\.com\/(?:profile\.php\?(?:[^#]*&)?id=(\d+)|([A-Za-z0-9.-]+)\/?(?:(?:about[^/?#]*|photos|videos|reels|followers|following|friends|mentions|reviews|events)\/?)?(?:[?#]|$))/);
@@ -1687,6 +1695,23 @@ async function readICloudShortcutInfo() {
   let record = {};
   try { record = await (await fetch(`/shortcuts/api/records/${id}`)).json(); } catch (e) {}
   return { created: record.created?.timestamp, name: record.fields?.name?.value || "", link: `https://www.icloud.com/shortcuts/${id}` };
+}
+
+// Runs in the page (must be self-contained)
+// A group post's data in the page scripts: "post_id":"<id>","creation_time":<Unix seconds>, after its
+// "owning_profile":{"__typename":"User","name":"Vincent Bounce"…}; the post page is fetched when the loaded page
+// doesn't hold it (in-page navigation)
+async function readFacebookGroupPost(id) {
+  const read = html => {
+    const at = html.search(new RegExp(`"post_id":"${id}","creation_time":\\d+`));
+    if (at < 0) return null;
+    const names = [...html.slice(Math.max(0, at - 3000), at).matchAll(/"owning_profile":\{"__typename":"\w+","name":("(?:[^"\\]|\\.)*")/g)];
+    return { time: +html.slice(at).match(/"creation_time":(\d+)/)[1], author: names.length ? JSON.parse(names.at(-1)[1]) : "" };
+  };
+  try {
+    return read([...document.scripts].map(s => s.textContent).join("\n"))
+      || read(await (await fetch(location.href.split(/[?#]/)[0], { headers: { Accept: "text/html" } })).text());
+  } catch (e) { return null; }
 }
 
 // Runs in the page (must be self-contained)
