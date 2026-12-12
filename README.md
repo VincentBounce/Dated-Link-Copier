@@ -625,6 +625,7 @@ X posts, YouTube videos (start time kept), Google Play apps, Amazon products, Re
 
 | Version | Date | Built with | Changes |
 |---|---|---|---|
+| 2.100.1 | 2026-12-12 | Claude Code (Claude Opus 5.5) | LinkedIn company pages: founding years before 1900 (`1891-xx-xx https://www.linkedin.com/company/l-usine-nouvelle/about/`, `?` before) |
 | 2.100.0 | 2026-12-09 | Claude Code (Claude Opus 5.5) | PromptBase prompts: date added, seller and title (`2026-12-09 @victorkhouri - 25d Cute Bomberman Game Builder https://promptbase.com/prompt/25d-cute-bomberman-game-builder`) |
 | 2.99.0 | 2026-12-09 | Claude Code (Claude Opus 5.5) | three.js examples: the first commit of the example's file (`2022-09-23 https://threejs.org/examples/#webgl_animation_skinning_ik`) |
 | 2.98.0 | 2026-12-09 | Claude Code (Claude Opus 5.5) | twigl shaders: the date read from the shared link's key (`2023-03-04 https://twigl.app/?ss=-NPivuXkgj-je0DIXAPx`) |
