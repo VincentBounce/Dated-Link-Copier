@@ -508,6 +508,13 @@ Source: [3dwarehouse.sketchup.com/model/6f28815071193438faa1eaf488f2666a/Klein-B
 2010-01-31 @Jim H. - Klein Bottle https://3dwarehouse.sketchup.com/model/6f28815071193438faa1eaf488f2666a/Klein-Bottle
 ```
 
+**Poly Pizza models:** upload date, creator and title, like Sketchfab
+
+Source: [poly.pizza/m/aIpJchqtRTg](https://poly.pizza/m/aIpJchqtRTg)
+```
+2019-08-15 @Scott Marshall - SM, EIffel Tower https://poly.pizza/m/aIpJchqtRTg
+```
+
 **PromptBase prompts:** the day it was added to the store, seller and title, like Sketchfab
 
 ```
@@ -625,6 +632,7 @@ X posts, YouTube videos (start time kept), Google Play apps, Amazon products, Re
 
 | Version | Date | Built with | Changes |
 |---|---|---|---|
+| 2.101.0 | 2026-12-12 | Claude Code (Claude Opus 5.5) | Poly Pizza models: upload date, creator and title (`2019-08-15 @Scott Marshall - SM, EIffel Tower https://poly.pizza/m/aIpJchqtRTg`, the date read before) |
 | 2.100.1 | 2026-12-12 | Claude Code (Claude Opus 5.5) | LinkedIn company pages: founding years before 1900 (`1891-xx-xx https://www.linkedin.com/company/l-usine-nouvelle/about/`, `?` before) |
 | 2.100.0 | 2026-12-09 | Claude Code (Claude Opus 5.5) | PromptBase prompts: date added, seller and title (`2026-12-09 @victorkhouri - 25d Cute Bomberman Game Builder https://promptbase.com/prompt/25d-cute-bomberman-game-builder`) |
 | 2.99.0 | 2026-12-09 | Claude Code (Claude Opus 5.5) | three.js examples: the first commit of the example's file (`2022-09-23 https://threejs.org/examples/#webgl_animation_skinning_ik`) |

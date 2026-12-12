@@ -266,8 +266,6 @@ async function buildLine(tab) {
     if (game) return `${formatDate(game.datePublished) || "?"} ${handle ? `@${cleanText(handle)} - ` : ""}${cleanText(game.name || "")} ${link}`;
   }
 
-  // p5.js Editor sketches (editor.p5js.org/<user>/sketches/<id>, also /full/ and /present/): "@<user> - <name>",
-  // like Sketchfab
   // PromptBase prompts: "@<seller> - <title>", like Sketchfab, from the page's Angular state
   const prompt = url.match(/^https:\/\/promptbase\.com\/prompt\/([\w-]+)/);
   if (prompt) {
@@ -275,11 +273,20 @@ async function buildLine(tab) {
     if (item) return `${pacificDate(item.created) || "?"} @${cleanText(item.username || "")} - ${cleanText(item.title || "")} https://promptbase.com/prompt/${prompt[1]}`;
   }
 
+  // p5.js Editor sketches (editor.p5js.org/<user>/sketches/<id>, also /full/ and /present/): "@<user> - <name>",
+  // like Sketchfab
   const p5 = url.match(/^https:\/\/editor\.p5js\.org\/([\w.-]+)\/(?:sketches|full|present)\/([\w-]+)/);
   if (p5) {
     const sketch = await runInPage(tab, readP5Sketch, "ISOLATED", [p5[1], p5[2]]);
     const user = sketch?.user?.username || p5[1];
     if (sketch) return `${formatDate(sketch.createdAt) || "?"} @${cleanText(user)} - ${cleanText(sketch.name || "")} https://editor.p5js.org/${user}/sketches/${p5[2]}`;
+  }
+
+  // Poly Pizza models (poly.pizza/m/<id>): upload time, creator and title, like Sketchfab
+  const polyPizza = url.match(/^https:\/\/poly\.pizza\/m\/([\w-]+)/);
+  if (polyPizza) {
+    const model = await runInPage(tab, readPolyPizzaModel, "ISOLATED", [polyPizza[1]]);
+    if (model) return `${formatDate(model.UploadDate) || "?"} @${cleanText(model.Creator?.Username || "")} - ${cleanText(model.Title || "")} https://poly.pizza/m/${polyPizza[1]}`;
   }
 
   // 3D Warehouse models (3dwarehouse.sketchup.com/model/<32 hex id>/<name>): upload time, author and title, like Sketchfab
@@ -1949,6 +1956,26 @@ async function readOpenGame(link) {
 // UTC), "name", "user.username"; the page shows no date
 async function readP5Sketch(user, id) {
   try { return await (await fetch(`/editor/${user}/projects/${id}`)).json(); } catch (e) { return null; }
+}
+
+// Runs in the page (must be self-contained)
+// Poly Pizza: the page's window.__SERVER_APP_STATE__ JSON, "initialData.model" ("UploadDate" ISO UTC, "Title",
+// "Creator.Username"; the page shows only "Aug 16, 2019" in the reader's zone), checked on "PublicID", as in-page
+// navigation keeps the first model's; else the model page fetched
+async function readPolyPizzaModel(id) {
+  const model = html => {
+    const at = html.indexOf("window.__SERVER_APP_STATE__");
+    if (at < 0) return null;
+    const text = html.slice(html.indexOf("{", at), html.indexOf("</script>", at) >>> 0);
+    try {
+      const found = JSON.parse(text.slice(0, text.lastIndexOf("}") + 1)).initialData?.model;
+      return found?.PublicID === id ? found : null;
+    } catch (e) { return null; }
+  };
+  try {
+    return model([...document.scripts].map(s => s.textContent).find(t => t.includes("__SERVER_APP_STATE__")) || "")
+      || model(await (await fetch(`/m/${id}`)).text());
+  } catch (e) { return null; }
 }
 
 // Runs in the page (must be self-contained)
