@@ -523,6 +523,12 @@ async function buildLine(tab) {
     return `${formatDate(info.date) || "?"} ${cleanText(info.title)} ${info.link}`;
   }
 
+  const figure = url.match(/^https:\/\/www\.researchgate\.net\/figure\/[^/?#]*_(\d+)(?=$|[/?#])/);
+  if (figure) {
+    const info = await runInPage(tab, readResearchGateFigure, undefined, [figure[1]]);
+    return `${localizedDate(info.date, "en") || consultedDate()} ${titleIfNotInLink(info.title, figure[0])}${figure[0]}`;
+  }
+
   if (/^https:\/\/www\.sony\.(com|net)\/([a-z]{2}\/)?SonyInfo\/News\//i.test(url)) {
     const info = await runInPage(tab, readSonyNewsInfo);
     return `${formatDate(info.date) || "?"} ${titleIfNotInLink(info.title, info.link)}${info.link}`;
@@ -1563,6 +1569,17 @@ function readNidcdInfo() {
   const date = month ? `${m[2]}-${String(month).padStart(2, "0")}-xx`
     : document.querySelector("time[datetime]")?.getAttribute("datetime") || "";
   return { date, title: document.title.replace(/\s+\|\s+NIDCD$/, ""), link: location.origin + location.pathname };
+}
+
+// Runs in the page (must be self-contained)
+// ResearchGate figure: the month of the publication it comes from ("Jun 2024"), in the card whose headline links to
+// that publication (its number ends the figure's link), not in the "Similar publications" cards that follow, which
+// have the same layout; "" when that card has no month
+function readResearchGateFigure(id) {
+  const headline = document.querySelector(`[itemprop="headline"] a[href*="publication/${id}"]`);
+  const card = headline?.closest('[class*="publication-item__stack-item"]')?.parentElement;
+  const date = card?.querySelector('[class*="publication-item__meta-data-item"]')?.textContent || "";
+  return { date, title: document.querySelector('h1[itemprop="caption"]')?.textContent || "" };
 }
 
 // Runs in the page (must be self-contained)

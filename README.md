@@ -388,6 +388,13 @@ Source: [pmc.ncbi.nlm.nih.gov/articles/PMC11479185/](https://pmc.ncbi.nlm.nih.go
 2024-10-03 WiFi-Based Human Identification with Machine Learning： A Comprehensive Survey https://pmc.ncbi.nlm.nih.gov/articles/PMC11479185/
 ```
 
+**ResearchGate figures:** month of the publication the figure comes from, with the caption when the link doesn't have it
+
+Source: [www.researchgate.net/figure/…_fig3_381203002](https://www.researchgate.net/figure/World-heat-map-illustrating-sea-surface-temperature-distribution-for-the-year-2023_fig3_381203002)
+```
+2024-06-xx https://www.researchgate.net/figure/World-heat-map-illustrating-sea-surface-temperature-distribution-for-the-year-2023_fig3_381203002
+```
+
 **NIDCD health pages:** publication month, with the title
 
 Source: [www.nidcd.nih.gov/health/how-do-we-hear](https://www.nidcd.nih.gov/health/how-do-we-hear)
@@ -648,6 +655,7 @@ X posts, YouTube videos (start time kept), Google Play apps, Amazon products, Re
 
 | Version | Date | Built with | Changes |
 |---|---|---|---|
+| 2.103.0 | 2026-12-23 | Claude Code (Claude Opus 5.6) | ResearchGate figures: the month of their publication (`2024-06-xx https://www.researchgate.net/figure/World-heat-map-illustrating-sea-surface-temperature-distribution-for-the-year-2023_fig3_381203002`) |
 | 2.102.0 | 2026-12-23 | Claude Code (Claude Opus 5.6) | Blockchain transactions, dated by their block in UTC: Bitcoin, Ethereum, BNB Chain, Solana, Tron, HyperEVM, Base, Arbitrum, Optimism, Polygon, Avalanche, Gnosis, Linea, Scroll, Mantle, Sonic (`2015-08-07 https://etherscan.io/tx/0x5c504ed432cb51138bcf09aa5e8a410dd4a1e204ef84bfed1be16dfba1b22060`) |
 | 2.101.0 | 2026-12-12 | Claude Code (Claude Opus 5.5) | Poly Pizza models: upload date, creator and title (`2019-08-15 @Scott Marshall - SM, EIffel Tower https://poly.pizza/m/aIpJchqtRTg`, the date read before) |
 | 2.100.1 | 2026-12-12 | Claude Code (Claude Opus 5.5) | LinkedIn company pages: founding years before 1900 (`1891-xx-xx https://www.linkedin.com/company/l-usine-nouvelle/about/`, `?` before) |
