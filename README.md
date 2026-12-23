@@ -453,10 +453,11 @@ Source: [www.sony.com/en/SonyInfo/News/Press/199809/98-101/](https://www.sony.co
 
 **Transactions:** the day of their block, in UTC, and the link (a Bitcoin transaction still waiting for its block: the day it was broadcast)
 
-Sources: [blockchain.com](https://www.blockchain.com/explorer/transactions/btc/5560f90095a43b2d598d8b5fed87dbadc0d8e498e51efc3d8bf08872f9bad71c) · [etherscan.io](https://etherscan.io/tx/0xf43f4a35246806434d55648e4fd1a80c217cbcfe09c40731af67af33f90a0f34) · [hyperevmscan.io](https://hyperevmscan.io/tx/0xef46196fba418b720e1c63261251dc5dd1d6b5dbb9c6910ec60ecabe743e0edf) · [solscan.io](https://solscan.io/tx/3DQCyZ32NwG8MLmJwWWxtQqZDUT9EVxWNGBfsP652D66PKefakNQnCHYX3gDEhU21r4zwunM3Kpk1WhqbeDH4hhU)
+Sources: [blockchain.com](https://www.blockchain.com/explorer/transactions/btc/5560f90095a43b2d598d8b5fed87dbadc0d8e498e51efc3d8bf08872f9bad71c) · [etherscan.io](https://etherscan.io/tx/0xf43f4a35246806434d55648e4fd1a80c217cbcfe09c40731af67af33f90a0f34) · [bscscan.com](https://bscscan.com/tx/0xce2416a9c4eb56ef67762d610c71e93aae004a8d81fdc5c3e4a081f1cd6857cf) · [hyperevmscan.io](https://hyperevmscan.io/tx/0xef46196fba418b720e1c63261251dc5dd1d6b5dbb9c6910ec60ecabe743e0edf) · [solscan.io](https://solscan.io/tx/3DQCyZ32NwG8MLmJwWWxtQqZDUT9EVxWNGBfsP652D66PKefakNQnCHYX3gDEhU21r4zwunM3Kpk1WhqbeDH4hhU)
 ```
 2026-12-23 https://www.blockchain.com/explorer/transactions/btc/5560f90095a43b2d598d8b5fed87dbadc0d8e498e51efc3d8bf08872f9bad71c
 2026-12-23 https://etherscan.io/tx/0xf43f4a35246806434d55648e4fd1a80c217cbcfe09c40731af67af33f90a0f34
+2026-12-23 https://bscscan.com/tx/0xce2416a9c4eb56ef67762d610c71e93aae004a8d81fdc5c3e4a081f1cd6857cf
 2026-12-23 https://hyperevmscan.io/tx/0xef46196fba418b720e1c63261251dc5dd1d6b5dbb9c6910ec60ecabe743e0edf
 2026-12-23 https://solscan.io/tx/3DQCyZ32NwG8MLmJwWWxtQqZDUT9EVxWNGBfsP652D66PKefakNQnCHYX3gDEhU21r4zwunM3Kpk1WhqbeDH4hhU
 ```
