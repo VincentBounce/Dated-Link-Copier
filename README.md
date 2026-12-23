@@ -6,7 +6,7 @@ Chrome extension that copies a dated link to the page you're on, in one click.
 
 Click the toolbar icon. It shows ✓ when the line was copied, ✗ otherwise. The icon is greyed out where there is nothing to copy: YouTube pages other than videos (home, channels, search…), Google Play pages other than apps, Reddit, X and LinkedIn pages other than posts, Amazon pages other than products, new tab, `chrome://` pages and local files.
 
-**Dates:** when the source gives an exact time (a timestamp, an ID that encodes one, a date with its time and time zone), the line shows the day it was in Pacific Time (PT, the time zone of California, where the app stores and YouTube date their releases), so a link gives the same date to everyone, wherever they copy it. When the source only writes a date, without a time zone, it is copied as written. A date the page doesn't have is replaced with the month it was read, in parentheses: `(2026-11)`.
+**Dates:** when the source gives an exact time (a timestamp, an ID that encodes one, a date with its time and time zone), the line shows the day it was in Pacific Time (PT, the time zone of California, where the app stores and YouTube date their releases), so a link gives the same date to everyone, wherever they copy it (blockchain transactions are in UTC, their explorers' standard). When the source only writes a date, without a time zone, it is copied as written. A date the page doesn't have is replaced with the month it was read, in parentheses: `(2026-11)`.
 
 ### Video and music
 
@@ -449,6 +449,21 @@ Source: [www.sony.com/en/SonyInfo/News/Press/199809/98-101/](https://www.sony.co
 1998-09-29 Sony Announces New Personal LCD Monitor PC Glasstron https://www.sony.com/en/SonyInfo/News/Press/199809/98-101/
 ```
 
+### Blockchains
+
+**Transactions:** the day of their block, in UTC, and the link (a Bitcoin transaction still waiting for its block: the day it was broadcast)
+
+Sources: [blockchain.com](https://www.blockchain.com/explorer/transactions/btc/5560f90095a43b2d598d8b5fed87dbadc0d8e498e51efc3d8bf08872f9bad71c) · [etherscan.io](https://etherscan.io/tx/0xf43f4a35246806434d55648e4fd1a80c217cbcfe09c40731af67af33f90a0f34) · [hyperevmscan.io](https://hyperevmscan.io/tx/0xef46196fba418b720e1c63261251dc5dd1d6b5dbb9c6910ec60ecabe743e0edf) · [solscan.io](https://solscan.io/tx/3DQCyZ32NwG8MLmJwWWxtQqZDUT9EVxWNGBfsP652D66PKefakNQnCHYX3gDEhU21r4zwunM3Kpk1WhqbeDH4hhU)
+```
+2026-12-23 https://www.blockchain.com/explorer/transactions/btc/5560f90095a43b2d598d8b5fed87dbadc0d8e498e51efc3d8bf08872f9bad71c
+2026-12-23 https://etherscan.io/tx/0xf43f4a35246806434d55648e4fd1a80c217cbcfe09c40731af67af33f90a0f34
+2026-12-23 https://hyperevmscan.io/tx/0xef46196fba418b720e1c63261251dc5dd1d6b5dbb9c6910ec60ecabe743e0edf
+2026-12-23 https://solscan.io/tx/3DQCyZ32NwG8MLmJwWWxtQqZDUT9EVxWNGBfsP652D66PKefakNQnCHYX3gDEhU21r4zwunM3Kpk1WhqbeDH4hhU
+```
+
+- Bitcoin (blockchain.com, mempool.space, blockstream.info), Solana (solscan.io, explorer.solana.com), Tron (tronscan.org)
+- Ethereum (etherscan.io, blockchain.com), BNB Chain (bscscan.com), HyperEVM (hyperevmscan.io), Base (basescan.org), Arbitrum (arbiscan.io), Optimism (optimistic.etherscan.io), Polygon (polygonscan.com), Avalanche (snowtrace.io, snowscan.xyz), Gnosis (gnosisscan.io), Linea (lineascan.build), Scroll (scrollscan.com), Mantle (mantlescan.xyz), Sonic (sonicscan.org)
+
 ### Archives and other sites
 
 **Wayback Machine captures:** the archived link's own line when it is dated from the link alone (X, LinkedIn… posts, GitHub, Wikipedia…), else the archived page's date and the capture link, else the month of the link's first capture in parentheses (the page existed then)
@@ -632,6 +647,7 @@ X posts, YouTube videos (start time kept), Google Play apps, Amazon products, Re
 
 | Version | Date | Built with | Changes |
 |---|---|---|---|
+| 2.102.0 | 2026-12-23 | Claude Code (Claude Opus 5.6) | Blockchain transactions, dated by their block in UTC: Bitcoin, Ethereum, BNB Chain, Solana, Tron, HyperEVM, Base, Arbitrum, Optimism, Polygon, Avalanche, Gnosis, Linea, Scroll, Mantle, Sonic (`2015-08-07 https://etherscan.io/tx/0x5c504ed432cb51138bcf09aa5e8a410dd4a1e204ef84bfed1be16dfba1b22060`) |
 | 2.101.0 | 2026-12-12 | Claude Code (Claude Opus 5.5) | Poly Pizza models: upload date, creator and title (`2019-08-15 @Scott Marshall - SM, EIffel Tower https://poly.pizza/m/aIpJchqtRTg`, the date read before) |
 | 2.100.1 | 2026-12-12 | Claude Code (Claude Opus 5.5) | LinkedIn company pages: founding years before 1900 (`1891-xx-xx https://www.linkedin.com/company/l-usine-nouvelle/about/`, `?` before) |
 | 2.100.0 | 2026-12-09 | Claude Code (Claude Opus 5.5) | PromptBase prompts: date added, seller and title (`2026-12-09 @victorkhouri - 25d Cute Bomberman Game Builder https://promptbase.com/prompt/25d-cute-bomberman-game-builder`) |

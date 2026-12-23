@@ -12,6 +12,7 @@ Some pages don't show their date. Then, only after your click, the extension ask
 
 - chrome-stats.com, for Android apps and Chrome or Edge extensions (the app or extension ID);
 - the public APIs of GitHub, GitLab, Wikipedia, npm, Mozilla Add-ons and Apple (the repository, article, package, add-on or app name or ID);
+- public servers of the blockchains (PublicNode, dRPC, TronGrid, mempool.space, blockchain.info and the chains' own), for transactions (the transaction's hash);
 - the site you are on, for its own public data (for example the YouTube channel's About page or Steam's app details).
 
 These sites receive these requests like any visit and apply their own privacy policies. The extension doesn't share or sell any data, and the developer receives none.

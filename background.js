@@ -544,7 +544,67 @@ async function linkLine(url, tab) {
   if (/^https:\/\/(www\.)?linkedin\.com\//.test(url) && linkedinPostLine(url)) return linkedinPostLine(url);
   return await idPostLine(url, tab) || await forgeLine(url) || await githubAccountLine(url) || await wikipediaLine(url) || await npmLine(url)
     || await firefoxAddonLine(url) || await arxivLine(url) || await dweetLine(url) || await oeisLine(url)
-    || twiglLine(url) || await threejsExampleLine(url);
+    || twiglLine(url) || await threejsExampleLine(url) || await transactionLine(url, tab);
+}
+
+// Blockchain transactions, by their explorers' links (what comes before the hash): when the block was made, in UTC (the
+// explorers' and the blocks' own time, not PT), from public servers of the chain (CORS allowed), as the explorers show
+// Cloudflare checks. A chain with Ethereum's API is its server's address (one that keeps the old blocks), others a
+// function giving the Unix seconds.
+const TRANSACTIONS = {
+  "blockchain.com/explorer/transactions/btc": bitcoinTime,
+  "mempool.space/tx": bitcoinTime,
+  "blockstream.info/tx": bitcoinTime,
+  "solscan.io/tx": solanaTime,
+  "explorer.solana.com/tx": solanaTime,
+  "blockchain.com/explorer/transactions/eth": "https://ethereum-rpc.publicnode.com",
+  "etherscan.io/tx": "https://ethereum-rpc.publicnode.com",
+  "bscscan.com/tx": "https://bsc-rpc.publicnode.com",
+  "tronscan.org/#/transaction": "https://api.trongrid.io/jsonrpc",
+  "hyperevmscan.io/tx": "https://rpc.hyperliquid.xyz/evm",
+  "basescan.org/tx": "https://mainnet.base.org",
+  "arbiscan.io/tx": "https://arb1.arbitrum.io/rpc",
+  "optimistic.etherscan.io/tx": "https://mainnet.optimism.io",
+  "polygonscan.com/tx": "https://polygon.drpc.org",
+  "snowtrace.io/tx": "https://api.avax.network/ext/bc/C/rpc",
+  "snowscan.xyz/tx": "https://api.avax.network/ext/bc/C/rpc",
+  "gnosisscan.io/tx": "https://rpc.gnosischain.com",
+  "lineascan.build/tx": "https://rpc.linea.build",
+  "scrollscan.com/tx": "https://rpc.scroll.io",
+  "mantlescan.xyz/tx": "https://rpc.mantle.xyz",
+  "sonicscan.org/tx": "https://rpc.soniclabs.com",
+};
+
+async function transactionLine(url, tab) {
+  const m = url.match(/^https:\/\/(?:www\.)?(.+?)\/(\w{64,88})(?=$|[/?#])/);
+  const chain = m && TRANSACTIONS[m[1]];
+  if (!chain) return null;
+  const time = await (typeof chain === "string" ? evmTime(chain, m[2]) : chain(m[2], tab)).catch(() => null);
+  return `${time ? new Date(time * 1000).toISOString().slice(0, 10) : "?"} ${m[0]}`;
+}
+
+async function rpc(server, method, ...params) {
+  const body = JSON.stringify({ jsonrpc: "2.0", id: 1, method, params });
+  return (await (await fetch(server, { method: "POST", headers: { "Content-Type": "application/json" }, body })).json()).result;
+}
+
+async function evmTime(server, hash) {
+  const tx = await rpc(server, "eth_getTransactionByHash", `0x${hash.replace(/^0x/, "")}`); // (Tron writes no 0x)
+  return Number((await rpc(server, "eth_getBlockByNumber", tx.blockNumber, false)).timestamp);
+}
+
+// Not in a block yet: when it was broadcast
+async function bitcoinTime(hash) {
+  const { status } = await (await fetch(`https://mempool.space/api/tx/${hash}`)).json();
+  return status.block_time || (await (await fetch(`https://blockchain.info/rawtx/${hash}?cors=true`)).json()).time;
+}
+
+// The public server keeps only the last days: older ones by the date the page shows ("December 23, 2026 12:40:06 +UTC")
+async function solanaTime(hash, tab) {
+  const tx = await rpc("https://solana-rpc.publicnode.com", "getTransaction", hash, { maxSupportedTransactionVersion: 0 });
+  if (tx) return tx.blockTime;
+  const shown = tab && await runInPage(tab, () => document.body.innerText.match(/([A-Z][a-z]{2,8} \d{1,2}, \d{4})[^\n]{0,20}UTC/)?.[1]);
+  return Date.parse(`${shown} UTC`) / 1000;
 }
 
 // Dwitter dweets (www.dwitter.net/d/<id>, also DweetView's killedbyapixel.github.io/DweetView/?d=<id>): "@<user> -
