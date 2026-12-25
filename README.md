@@ -489,11 +489,20 @@ Source: [claude.ai/artifact/DCyB4bdC8dpwG6JTozTGeK](https://claude.ai/artifact/D
 2026-11-14 Interactive Fractal Tilings https://claude.ai/artifact/DCyB4bdC8dpwG6JTozTGeK
 ```
 
-**Apps on Vercel and GitHub Pages** (`*.vercel.app`, `*.github.io`) without a date of their own: the last deployment (the page's Last-Modified)
+**itch.io games:** date published (the "More information" table), else the last update
 
-Source: [waldo-stripes-soft.vercel.app](https://waldo-stripes-soft.vercel.app/)
+Source: [coolcream.itch.io/cross-plane](https://coolcream.itch.io/cross-plane)
 ```
-2026-11-14 Waldo Stripes Soft https://waldo-stripes-soft.vercel.app/
+2026-12-25 https://coolcream.itch.io/cross-plane
+```
+
+**Pages without a date of their own:** the day written in the link, else when the page's file was last put online (its Last-Modified), to the day on GitHub Pages, to the month elsewhere
+
+Sources: [play.tesana.ai/game-20261217-1645730e/](https://play.tesana.ai/game-20261217-1645730e/) · [mrdoob.github.io/three-quake/](https://mrdoob.github.io/three-quake/) · [oskarstalberg.com/Townscaper/](https://oskarstalberg.com/Townscaper/)
+```
+2026-12-17 https://play.tesana.ai/game-20261217-1645730e/
+2026-08-14 https://mrdoob.github.io/three-quake/
+2021-12-xx https://oskarstalberg.com/Townscaper/
 ```
 
 **F-Droid apps:** date added to F-Droid (the pages only show their last versions' dates)
@@ -655,6 +664,7 @@ X posts, YouTube videos (start time kept), Google Play apps, Amazon products, Re
 
 | Version | Date | Built with | Changes |
 |---|---|---|---|
+| 2.104.0 | 2026-12-25 | Claude Code (Claude Opus 5.6) | Pages without a date: the day written in the link (`2026-12-17 https://play.tesana.ai/game-20261217-1645730e/`), else the month their file was last put online, on any site (`2021-12-xx https://oskarstalberg.com/Townscaper/`), to the day on GitHub Pages, own domains too; no more false dates on Vercel, whose Last-Modified is its cache's; itch.io games: date published, else updated |
 | 2.103.0 | 2026-12-23 | Claude Code (Claude Opus 5.6) | ResearchGate figures: the month of their publication (`2024-06-xx https://www.researchgate.net/figure/World-heat-map-illustrating-sea-surface-temperature-distribution-for-the-year-2023_fig3_381203002`) |
 | 2.102.0 | 2026-12-23 | Claude Code (Claude Opus 5.6) | Blockchain transactions, dated by their block in UTC: Bitcoin, Ethereum, BNB Chain, Solana, Tron, HyperEVM, Base, Arbitrum, Optimism, Polygon, Avalanche, Gnosis, Linea, Scroll, Mantle, Sonic (`2015-08-07 https://etherscan.io/tx/0x5c504ed432cb51138bcf09aa5e8a410dd4a1e204ef84bfed1be16dfba1b22060`) |
 | 2.101.0 | 2026-12-12 | Claude Code (Claude Opus 5.5) | Poly Pizza models: upload date, creator and title (`2019-08-15 @Scott Marshall - SM, EIffel Tower https://poly.pizza/m/aIpJchqtRTg`, the date read before) |

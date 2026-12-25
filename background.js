@@ -1081,8 +1081,8 @@ async function readArticleInfo() {
   const instant = ms => isFinite(ms) ? new Date(ms).toISOString() : "";
   const wiki = await mediaWiki();
   const lemmy = await lemmyPost();
-  const published = wiki?.date || lemmy?.date || forumDate() || firstDate(publishedTags) || shownDate()
-    || dates(publishedTags)[0] || updatedDate() || await deployDate();
+  const published = wiki?.date || lemmy?.date || forumDate() || itchDate() || firstDate(publishedTags)
+    || shownDate() || dates(publishedTags)[0] || linkDate() || updatedDate() || await fileDate();
 
   // MediaWiki sites (LifeWiki, Arch Wiki, Minecraft Wiki…, known by their generator tag; Wikipedia is read from its link
   // alone): creation date = first revision, from the wiki's own API (its EditURI link, else the REST search link's
@@ -1182,13 +1182,36 @@ async function readArticleInfo() {
       || (updatedAt ? instant(updatedAt) : "");
   }
 
-  // Else, on a static app host, the last deployment: Vercel (*.vercel.app) and GitHub Pages (*.github.io) send the
-  // deployment time as the page's Last-Modified (waldo-stripes-soft.vercel.app: "Sat, 14 Nov 2026 22:17:43 GMT"); other
-  // sites' Last-Modified is often the request's time, and Netlify and Cloudflare Pages send none
-  async function deployDate() {
-    if (!/\.(vercel\.app|github\.io)$/.test(new URL(pageUrl).hostname)) return "";
+  // itch.io game: a row of its "More information" table, an exact time ("16 December 2026 @ 23:45 UTC") in the title of
+  // "95 days ago"; itch.io doesn't show them on every game to signed-out readers. "Published", else "Updated"
+  function itchDate() {
+    const rows = [...doc.querySelectorAll(".game_info_panel_widget tr")];
+    const time = label => rows.find(r => r.cells[0]?.textContent.trim() === label)?.querySelector("abbr[title]")?.title;
+    return instant(Date.parse((time("Published") || time("Updated") || "").replace("@ ", "")));
+  }
+
+  // A past day written in the link's path: "/2025/11/30/post", "/game-20261217-1645730e/" (a future one is an event's)
+  function linkDate() {
+    const [date, sign] = new URL(pageUrl).pathname
+      .match(/(?<!\d)20\d\d([/-]?)(0[1-9]|1[0-2])\1(0[1-9]|[12]\d|3[01])(?!\d)/) || [];
+    if (!date) return "";
+    const day = sign ? date.replaceAll(sign, "-") : date.replace(/(\d{4})(\d\d)/, "$1-$2-");
+    return Date.parse(day) <= Date.now() ? day : "";
+  }
+
+  // Else when the page's file was last put online (Last-Modified): on GitHub Pages (Server: GitHub.com, own domains too)
+  // the deployment, to the day; elsewhere only its month, "2021-12-xx" (oskarstalberg.com/Townscaper/), as some sites
+  // rebuild their pages regularly, and nothing when it is less than a day before the server read the page (Date - Age):
+  // pages made on request, and Vercel, whose Last-Modified is the time its cache read the page
+  async function fileDate() {
     try {
-      return instant(Date.parse((await fetch(pageUrl, { method: "HEAD" })).headers.get("Last-Modified")));
+      const { ok, headers } = await fetch(pageUrl, { method: "HEAD" });
+      if (!ok) return "";
+      const modified = Date.parse(headers.get("Last-Modified"));
+      if (headers.get("Server") === "GitHub.com") return instant(modified);
+      const read = Date.parse(headers.get("Date")) - 1000 * Number(headers.get("Age"));
+      return read - modified > 864e5
+        ? new Date(modified).toLocaleDateString("en-CA", { timeZone: "America/Los_Angeles" }).slice(0, 7) + "-xx" : "";
     } catch (e) { return ""; }
   }
 
