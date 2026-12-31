@@ -289,6 +289,16 @@ async function buildLine(tab) {
     if (model) return `${formatDate(model.UploadDate) || "?"} @${cleanText(model.Creator?.Username || "")} - ${cleanText(model.Title || "")} https://poly.pizza/m/${polyPizza[1]}`;
   }
 
+  // Roblox games (www.roblox.com/games/<place id>/<name>, also /<language>/games/): creation date, the page's "Created"
+  const roblox = url.match(/^https:\/\/www\.roblox\.com\/(?:[a-z]{2}(?:-[a-z]+)?\/)?games\/(\d+)/i);
+  if (roblox) {
+    const game = await runInPage(tab, readRobloxGame, "ISOLATED", [roblox[1]]);
+    if (game) {
+      const link = `https://www.roblox.com${game.canonicalUrlPath}`;
+      return `${formatDate(game.created) || "?"} ${titleIfNotInLink(game.name, link)}${link}`;
+    }
+  }
+
   // 3D Warehouse models (3dwarehouse.sketchup.com/model/<32 hex id>/<name>): upload time, author and title, like Sketchfab
   const warehouse = url.match(/^https:\/\/3dwarehouse\.sketchup\.com\/model\/([0-9a-f]{32})(\/[^/?#]*)?/);
   if (warehouse) {
@@ -2075,6 +2085,16 @@ async function readPolyPizzaModel(id) {
   try {
     return model([...document.scripts].map(s => s.textContent).find(t => t.includes("__SERVER_APP_STATE__")) || "")
       || model(await (await fetch(`/m/${id}`)).text());
+  } catch (e) { return null; }
+}
+
+// Runs in the page (must be self-contained)
+// Roblox: the public API (CORS allows only www.roblox.com) gives the game ("universe") of a place, then its "created"
+// (ISO, UTC), "name" and "canonicalUrlPath"
+async function readRobloxGame(placeId) {
+  try {
+    const { universeId } = await (await fetch(`https://apis.roblox.com/universes/v1/places/${placeId}/universe`)).json();
+    return (await (await fetch(`https://games.roblox.com/v1/games?universeIds=${universeId}`)).json()).data[0];
   } catch (e) { return null; }
 }
 

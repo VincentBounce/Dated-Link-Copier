@@ -547,6 +547,13 @@ Source: [poly.pizza/m/aIpJchqtRTg](https://poly.pizza/m/aIpJchqtRTg)
 2019-08-15 @Scott Marshall - SM, EIffel Tower https://poly.pizza/m/aIpJchqtRTg
 ```
 
+**Roblox games:** creation date
+
+Source: [roblox.com/games/18661006281](https://www.roblox.com/games/18661006281/Marble-Speedrun)
+```
+2024-07-26 https://www.roblox.com/games/18661006281/Marble-Speedrun
+```
+
 **PromptBase prompts:** the day it was added to the store, seller and title, like Sketchfab
 
 ```
@@ -664,6 +671,7 @@ X posts, YouTube videos (start time kept), Google Play apps, Amazon products, Re
 
 | Version | Date | Built with | Changes |
 |---|---|---|---|
+| 2.105.0 | 2026-12-31 | Claude Code (Claude Opus 5.6) | Roblox games: creation date (`2024-07-26 https://www.roblox.com/games/18661006281/Marble-Speedrun`) |
 | 2.104.0 | 2026-12-25 | Claude Code (Claude Opus 5.6) | Pages without a date: the day written in the link (`2026-12-17 https://play.tesana.ai/game-20261217-1645730e/`), else the month their file was last put online, on any site (`2021-12-xx https://oskarstalberg.com/Townscaper/`), to the day on GitHub Pages, own domains too; no more false dates on Vercel, whose Last-Modified is its cache's; itch.io games: date published, else updated |
 | 2.103.0 | 2026-12-23 | Claude Code (Claude Opus 5.6) | ResearchGate figures: the month of their publication (`2024-06-xx https://www.researchgate.net/figure/World-heat-map-illustrating-sea-surface-temperature-distribution-for-the-year-2023_fig3_381203002`) |
 | 2.102.0 | 2026-12-23 | Claude Code (Claude Opus 5.6) | Blockchain transactions, dated by their block in UTC: Bitcoin, Ethereum, BNB Chain, Solana, Tron, HyperEVM, Base, Arbitrum, Optimism, Polygon, Avalanche, Gnosis, Linea, Scroll, Mantle, Sonic (`2015-08-07 https://etherscan.io/tx/0x5c504ed432cb51138bcf09aa5e8a410dd4a1e204ef84bfed1be16dfba1b22060`) |
